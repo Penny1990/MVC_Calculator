@@ -1,7 +1,9 @@
 package mvc.view;
 
+import mvc.controller.CalculatorController;
+
 import javax.swing.*;
-import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class CalculatorView extends JFrame {
 
@@ -42,6 +44,7 @@ public class CalculatorView extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  // Beendet das Programm mit 'x'
     }
 
+    // Getter / Setter
     public int get_Txt_first_number() {
         String first_number = _txt_first_number.getText();
         return Integer.parseInt(first_number);
@@ -55,4 +58,9 @@ public class CalculatorView extends JFrame {
     public void set_txt_result(int result) {
         this._txt_result.setText(Integer.toString(result));
     }
+
+    public void set_btn_calculate(ActionListener listener) {
+        this._btn_calculate.addActionListener(listener);
+    }
+
 }
